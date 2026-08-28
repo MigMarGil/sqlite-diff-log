@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/MigMarGil/sqlite-diff-log/actions/workflows/ci.yml/badge.svg)](https://github.com/MigMarGil/sqlite-diff-log/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PyPI](https://img.shields.io/pypi/v/sqlite-diff-log.svg)](https://pypi.org/project/sqlite-diff-log/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
 Zero-dependency, trigger-based audit logging for SQLite databases. Automatically tracks `INSERT`, `UPDATE`, and `DELETE` operations as structured JSON diffs — no ORM, no schema changes, no external services.
@@ -18,10 +19,8 @@ Existing ecosystem tools like [`sqlite-utils`](https://sqlite-utils.datasette.io
 ## Installation
 
 ```bash
-pip install .
+pip install sqlite-diff-log
 ```
-
-(PyPI package coming later — for now, clone and install locally.)
 
 ## Quick Start
 
