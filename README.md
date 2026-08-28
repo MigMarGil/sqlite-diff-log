@@ -105,5 +105,7 @@ python -m unittest test_sqlite_diff_log.py
 ```
 
 ## License
-
 MIT — see [LICENSE](LICENSE).
+
+## Author
+MigMarGil
