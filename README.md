@@ -1,4 +1,4 @@
-# sqlite-diff-log 📦
+# sqlite-diff-log
 
 [![CI](https://github.com/MigMarGil/sqlite-diff-log/actions/workflows/ci.yml/badge.svg)](https://github.com/MigMarGil/sqlite-diff-log/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
