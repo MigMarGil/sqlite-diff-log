@@ -41,8 +41,9 @@ class SQLiteDiffLog:
         Soporta claves primarias de una sola columna.
         """
         cursor = self.conn.cursor()
-        
+
         # Validar existencia de la tabla en el esquema
+        # [EN] Validate the existence of the table in the schema
         cursor.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name=?", 
             (table_name,)
@@ -51,6 +52,7 @@ class SQLiteDiffLog:
             raise ValueError(f"La tabla '{table_name}' no existe en la base de datos.")
 
         # Obtener y validar las columnas de la tabla
+        # [EN] Obtain and validate the table columns
         cursor.execute(f"PRAGMA table_info({self._quote_identifier(table_name)})")
         columns = [row[1] for row in cursor.fetchall()]
         
