@@ -4,6 +4,7 @@ from typing import List, Dict, Any, Optional
 
 class SQLiteDiffLog:
     """Motor de auditoría basado en triggers nativos para SQLite."""
+    """[EN] Audit engine based on native triggers for SQLite."""
 
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -12,16 +13,19 @@ class SQLiteDiffLog:
 
     def _quote_identifier(self, identifier: str) -> str:
         """Escapa identificadores (nombres de tablas, columnas y triggers) contra SQL Injection."""
+        """[EN] Escape identifiers (table, column, and trigger names) to protect against SQL injection."""
         escaped = identifier.replace('"', '""')
         return f'"{escaped}"'
 
     def _quote_literal(self, value: str) -> str:
         """Escapa literales de texto para consultas de SQLite."""
+        """[EN] Escape text literals for SQLite queries."""
         escaped = value.replace("'", "''")
         return f"'{escaped}'"
 
     def _init_audit_table(self) -> None:
         """Crea la tabla central de auditoría si no existe."""
+        """[EN] Create the central audit table if it does not exist."""
         with self.conn:
             self.conn.execute("""
                 CREATE TABLE IF NOT EXISTS _audit_log (
@@ -39,6 +43,10 @@ class SQLiteDiffLog:
         """
         Instala triggers automáticos (INSERT, UPDATE, DELETE) en la tabla objetivo.
         Soporta claves primarias de una sola columna.
+        """
+        """
+        [EN] Installs automatic triggers (INSERT, UPDATE, DELETE) on the target table.
+        Supports single-column primary keys.
         """
         cursor = self.conn.cursor()
 
@@ -113,6 +121,7 @@ class SQLiteDiffLog:
 
     def get_logs(self, table_name: Optional[str] = None) -> List[Dict[str, Any]]:
         """Recupera los registros de auditoría parseados como diccionarios de Python."""
+        """[EN] Retrieve the parsed audit logs as Python dictionaries."""
         cursor = self.conn.cursor()
         if table_name:
             cursor.execute(
